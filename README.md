@@ -2,7 +2,7 @@
 
 Página web 100% estática (HTML/CSS/JS), publicada grátis no GitHub Pages.
 
-**Site:** https://alexjjassuncao.github.io/trem-de-bolso/
+**Site:** https://assuncaoandre17.github.io/trem-de-bolso/
 
 ## Conteúdo (igual ao vídeo do Trem de Bolso 3)
 - `index.html` — home com a grade "Trens e Locomotivas" e o menu "Via Permanente"
