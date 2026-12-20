@@ -3,27 +3,31 @@
 
   var STORAGE_KEY = 'trem-de-bolso-install-dismissed-at';
   var THIRTY_DAYS = 30 * 24 * 60 * 60 * 1000;
+  var NINETY_DAYS = 90 * 24 * 60 * 60 * 1000;
+  var INSTALLED_KEY = 'trem-de-bolso-install-already-added-at';
   var deferredPrompt = null;
   var banner = null;
   var scheduled = false;
 
   function isStandalone() {
-    return window.matchMedia('(display-mode: standalone)').matches ||
+    return window.matchMedia('(display-mode: standalone), (display-mode: minimal-ui), (display-mode: fullscreen)').matches ||
       window.navigator.standalone === true;
   }
 
   function dismissedRecently() {
     try {
       var dismissedAt = Number(window.localStorage.getItem(STORAGE_KEY));
-      return dismissedAt > 0 && Date.now() - dismissedAt < THIRTY_DAYS;
+      var alreadyAddedAt = Number(window.localStorage.getItem(INSTALLED_KEY));
+      return (dismissedAt > 0 && Date.now() - dismissedAt < THIRTY_DAYS) ||
+        (alreadyAddedAt > 0 && Date.now() - alreadyAddedAt < NINETY_DAYS);
     } catch (error) {
       return false;
     }
   }
 
-  function rememberDismissal() {
+  function rememberDismissal(alreadyAdded) {
     try {
-      window.localStorage.setItem(STORAGE_KEY, String(Date.now()));
+      window.localStorage.setItem(alreadyAdded ? INSTALLED_KEY : STORAGE_KEY, String(Date.now()));
     } catch (error) {
       // Sem localStorage, o banner apenas fecha nesta visita.
     }
@@ -41,8 +45,8 @@
     banner = null;
   }
 
-  function dismissBanner() {
-    rememberDismissal();
+  function dismissBanner(alreadyAdded) {
+    rememberDismissal(alreadyAdded);
     hideBanner();
   }
 
@@ -60,13 +64,16 @@
       '.trem-install-subtitle svg{vertical-align:-2px}' +
       '.trem-install-button{flex:0 0 auto;background:#f97316;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer}' +
       '.trem-install-button:active{background:#ea580c}' +
-      '.trem-install-close{flex:0 0 auto;background:transparent;color:#a1a1aa;border:0;width:32px;height:32px;font-size:20px;line-height:1;cursor:pointer;padding:0}';
+      '.trem-install-close{flex:0 0 auto;background:transparent;color:#a1a1aa;border:0;width:32px;height:32px;font-size:20px;line-height:1;cursor:pointer;padding:0}' +
+      '.trem-install-already{display:block;background:transparent;color:#f97316;border:0;padding:4px 0 0;font-size:13px;font-weight:600;text-decoration:underline;cursor:pointer}';
     document.head.appendChild(style);
   }
 
   function showBanner() {
     if (banner || isStandalone() || dismissedRecently()) return;
-    if (!deferredPrompt && !isIOS && !isInAppBrowser) return;
+    // Fora do iOS (Android/Chrome e desktop), só mostra com beforeinstallprompt:
+    // o Chrome não dispara esse evento quando o app já está instalado.
+    if (!isIOS && !deferredPrompt) return;
     if (!deferredPrompt && !isPhoneOrTablet) return;
 
     addStyles();
@@ -101,6 +108,14 @@
     }
     text.appendChild(title);
     text.appendChild(subtitle);
+    if (isIOS) {
+      var already = document.createElement('button');
+      already.type = 'button';
+      already.className = 'trem-install-already';
+      already.textContent = 'Já adicionei';
+      already.addEventListener('click', function () { dismissBanner(true); });
+      text.appendChild(already);
+    }
     banner.appendChild(text);
 
     var action = document.createElement('button');
@@ -109,7 +124,7 @@
     action.textContent = actionLabel;
     action.addEventListener('click', function () {
       if (!deferredPrompt) {
-        dismissBanner();
+        dismissBanner(isIOS);
         return;
       }
       var promptEvent = deferredPrompt;
@@ -132,17 +147,30 @@
     close.className = 'trem-install-close';
     close.setAttribute('aria-label', 'Fechar aviso de instalação');
     close.textContent = '\u00d7';
-    close.addEventListener('click', dismissBanner);
+    close.addEventListener('click', function () { dismissBanner(isIOS); });
     banner.appendChild(close);
 
     document.body.appendChild(banner);
   }
 
+  function checkInstalledRelatedApps() {
+    if (!window.navigator.getInstalledRelatedApps) return Promise.resolve(false);
+    return window.navigator.getInstalledRelatedApps().then(function (apps) {
+      return !!(apps && apps.length > 0);
+    }).catch(function () {
+      return false;
+    });
+  }
+
   function scheduleBanner() {
     if (scheduled || isStandalone() || dismissedRecently()) return;
+    if (!isIOS && !deferredPrompt) return;
     if (!deferredPrompt && !isPhoneOrTablet) return;
     scheduled = true;
-    window.setTimeout(showBanner, 1600);
+    checkInstalledRelatedApps().then(function (alreadyInstalled) {
+      if (alreadyInstalled) return;
+      window.setTimeout(showBanner, 1600);
+    });
   }
 
   window.addEventListener('beforeinstallprompt', function (event) {
@@ -155,6 +183,7 @@
     deferredPrompt = null;
     try {
       window.localStorage.removeItem(STORAGE_KEY);
+      window.localStorage.removeItem(INSTALLED_KEY);
     } catch (error) {
       // Nada a limpar sem localStorage.
     }

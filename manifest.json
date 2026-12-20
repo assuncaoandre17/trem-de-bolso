@@ -30,5 +30,12 @@
   "name": "Trem de Bolso — Mapas Interativos",
   "short_name": "Trem de Bolso",
   "start_url": "./index.html",
-  "theme_color": "#000000"
+  "theme_color": "#000000",
+  "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://assuncaoandre17.github.io/trem-de-bolso/manifest.json"
+    }
+  ]
 }
