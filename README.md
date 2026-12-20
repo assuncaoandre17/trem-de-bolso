@@ -4,6 +4,8 @@ Página web 100% estática (HTML/CSS/JS), publicada grátis no GitHub Pages.
 
 **Site:** https://assuncaoandre17.github.io/trem-de-bolso/
 
+**Link curto:** https://bit.ly/trem-de-bolso
+
 ## Conteúdo (igual ao vídeo do Trem de Bolso 3)
 - `index.html` — home com a grade "Trens e Locomotivas" e o menu "Via Permanente"
 - `trens.html` — fichas das séries 7000, 7500, 8000, 8500, 8900, 9000, 9500, 2500, 2070, 5400 e das locomotivas de carga (GE U20C, C30-7, EMD SD40-2, Dash 9)
