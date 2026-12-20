@@ -104,7 +104,7 @@
       subtitle.innerHTML = 'Toque em Compartilhar <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg> e depois em Adicionar à Tela de Início.';
       actionLabel = 'Entendi';
     } else {
-      subtitle.textContent = 'Adicione o atalho na tela inicial do seu telefone';
+      subtitle.textContent = 'Adicione o atalho na tela inicial do seu dispositivo';
     }
     text.appendChild(title);
     text.appendChild(subtitle);
@@ -169,7 +169,9 @@
     scheduled = true;
     checkInstalledRelatedApps().then(function (alreadyInstalled) {
       if (alreadyInstalled) return;
-      window.setTimeout(showBanner, 1600);
+      // Android/desktop Chrome: mostra assim que o beforeinstallprompt é capturado.
+      // iOS: atraso curto, pois não existe evento de instalação.
+      window.setTimeout(showBanner, deferredPrompt ? 0 : 1000);
     });
   }
 
