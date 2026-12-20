@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="trem">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pátios e Oficinas | Trem de Bolso</title>
+<link rel="manifest" href="manifest.json" /><meta name="theme-color" content="#000000" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
+<style id="tema-trem">
+[data-theme="trem"]{
+  --p:24 95% 53%; --pc:0 0% 100%;
+  --s:174 72% 40%; --sc:0 0% 100%;
+  --a:217 91% 60%; --ac:0 0% 100%;
+  --n:240 5% 16%; --nc:240 6% 90%;
+  --b1:240 6% 4%; --b2:240 6% 7%; --b3:240 6% 11%; --bc:240 6% 95%;
+  --in:217 91% 60%; --inc:0 0% 100%;
+  --su:142 71% 45%; --suc:0 0% 100%;
+  --wa:48 96% 53%; --wac:240 6% 10%;
+  --er:0 84% 60%; --erc:0 0% 100%;
+  --rounded-box:1rem; --rounded-btn:.75rem; --rounded-badge:.5rem; --border-btn:1px;
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>html{font-family:'Inter',sans-serif;background:#000}</style>
+<style id="refino-profissional">html{-webkit-font-smoothing:antialiased}body{background:radial-gradient(1200px 500px at 50% -10%,#1C1C21 0%,#000 55%)!important}section,a.bg-zinc-900{border-radius:16px!important}</style>
+</head>
+<body class="bg-black text-white min-h-screen">
+<header class="sticky top-0 z-50 bg-zinc-950/95 backdrop-blur border-b border-zinc-800 px-4 py-3 flex items-center gap-2">
+  <a href="index.html" class="text-white/90 font-bold text-lg" style="text-decoration:none">&larr;</a>
+  <h1 class="font-extrabold tracking-wide">PÁTIOS E OFICINAS</h1>
+</header>
+<main class="max-w-3xl mx-auto px-4 py-4 pb-16">
+<p class="text-xs text-zinc-500 mb-4">Pátios de estacionamento, lavadores e oficinas das linhas 8, 9, 11, 12 e 13. Os diagramas exibidos são do app Trem de Bolso 3. Selecione um pátio para abrir a página da linha correspondente.</p>
+<div id="list" class="flex flex-col gap-3"></div>
+</main>
+<script>
+const YARDS = [
+ {nome:'Pátio Lapa', linha:'Linha 8 - Diamante', link:'linha-8.html', nota:'Junto à estação Lapa, no trecho inicial da Linha 8.'},
+ {nome:'Pátio Presidente Altino', linha:'Linhas 8 e 9', link:'linha-9.html', img:'mapas/patio-ppa.jpg', nota:'Grande pátio de Osasco, compartilhado pelas linhas 8 e 9, com oficina de manutenção.'},
+ {nome:'Pátio Santa Terezinha', linha:'Linha 8 - Diamante', link:'linha-8.html', img:'mapas/patio-santa-terezinha.jpg', nota:'Em Carapicuíba, junto à estação Santa Terezinha.'},
+ {nome:'Pátio Grajaú', linha:'Linha 9 - Esmeralda', link:'linha-9.html', nota:'Junto à estação Grajaú, no trecho sul da Linha 9.'},
+ {nome:'Pátio Varginha', linha:'Linha 9 - Esmeralda', link:'linha-9.html', nota:'Após a estação terminal Varginha, no extremo sul.'},
+ {nome:'Pátio Roosevelt + Oficina Roosevelt', linha:'Linhas 11 e 12', link:'linha-12.html', img:'mapas/patio-roosevelt.jpg', nota:'Complexo histórico junto ao Brás, coração da manutenção do trecho leste.'},
+ {nome:'Oficina Luz', linha:'Linha 11 - Coral', link:'linha-11.html', img:'mapas/patio-luz.jpg', nota:'Instalações de manutenção junto à estação Luz.'},
+ {nome:'Pátio do Belém', linha:'Linha 11 - Coral', link:'linha-11.html', nota:'Pátio na região do Tatuapé/Belém, citado no diagrama da Linha 11.'},
+ {nome:'Lavador de Trens — Barra Funda', linha:'Linha 11 - Coral', link:'linha-11.html', img:'mapas/patio-lavador-bfu.jpg', nota:'Linhas L5–L9 do pátio de Palmeiras-Barra Funda, onde fica o lavador.'},
+ {nome:'Pátio de Mogi das Cruzes (MDC)', linha:'Linha 11 - Coral', link:'linha-11.html', nota:'Pátio junto à estação Mogi das Cruzes, no trecho compartilhado com a carga da MRS.'},
+ {nome:'Pátio Calmon Viana (CVN)', linha:'Linhas 11 e 12', link:'linha-11.html', img:'mapas/patio-calmon.jpg', nota:'Entrada/saída do pátio na estação de integração Calmon Viana, em Poá.'},
+ {nome:'Área do Lavador — Jundiapeba', linha:'Linha 11 - Coral', link:'linha-11.html', img:'mapas/patio-jundiapeba.jpg', nota:'Área de lavagem junto à estação Jundiapeba.'},
+ {nome:'Pátio Manoel Feio', linha:'Linha 12 - Safira', link:'linha-12.html', img:'mapas/patio-manoel-feio.jpg', nota:'Pátio da Linha 12 junto à estação Engenheiro Manoel Feio, em Itaquaquecetuba.'},
+ {nome:'Abrigo Engenheiro São Paulo', linha:'Linha 12 - Safira', link:'linha-12.html', img:'mapas/patio-engsp.jpg', nota:'Abrigo histórico no trecho Brás–Tatuapé (desativado).'},
+ {nome:'Pátio Carapicuíba', linha:'Linha 8 - Diamante', link:'linha-8.html', img:'mapas/patio-carapicuiba.jpg', nota:'Pátio de Carapicuíba, com diagrama no app Trem de Bolso 3.'},
+ {nome:'Pátio Ceasa', linha:'Linha 9 - Esmeralda', link:'linha-9.html', img:'mapas/patio-ceasa.jpg', nota:'Pátio junto à estação Ceasa, no trecho norte da Linha 9.'},
+];
+document.getElementById('list').innerHTML = YARDS.map(y=>`
+ <a href="${y.link}" class="block bg-zinc-900 border border-zinc-800 rounded-xl p-4" style="text-decoration:none">
+  <div class="flex items-start justify-between gap-2"><h3 class="font-extrabold text-white">${y.nome}</h3><span class="text-[11px] font-bold bg-zinc-800 text-zinc-200 px-2 py-0.5 rounded shrink-0">${y.linha}</span></div>
+  <p class="text-sm text-zinc-300 mt-1">${y.nota}</p>
+  ${y.img?`<img src="${y.img}" alt="Diagrama do ${y.nome}" loading="lazy" class="w-full h-auto rounded-lg border border-zinc-800 mt-3" onerror="this.style.display='none'" />`:''}
+ </a>`).join('');
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>

@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="trem">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trem de Bolso — Mapas Interativos das Linhas de SP</title>
+<meta name="description" content="Diagramas de via permanente, frota, pátios e aparelhos de mudança de via das linhas 8, 9, 11, 12 e 13 do trem metropolitano de São Paulo." />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0A0A0B" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
+<style id="tema-trem">
+[data-theme="trem"]{
+  --p:24 95% 53%; --pc:0 0% 100%;
+  --s:174 72% 40%; --sc:0 0% 100%;
+  --a:217 91% 60%; --ac:0 0% 100%;
+  --n:240 5% 16%; --nc:240 6% 90%;
+  --b1:240 6% 4%; --b2:240 6% 7%; --b3:240 6% 11%; --bc:240 6% 95%;
+  --in:217 91% 60%; --inc:0 0% 100%;
+  --su:142 71% 45%; --suc:0 0% 100%;
+  --wa:48 96% 53%; --wac:240 6% 10%;
+  --er:0 84% 60%; --erc:0 0% 100%;
+  --rounded-box:1rem; --rounded-btn:.75rem; --rounded-badge:.5rem; --border-btn:1px;
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+html{font-family:'Inter',system-ui,sans-serif;background:#0A0A0B;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(1200px 520px at 50% -10%,#1E1E24 0%,#0A0A0B 55%)}
+.lcard{background:#121215;border:1px solid #26262B;border-radius:16px;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+a.lcard:hover{transform:translateY(-2px);border-color:#3F3F46;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.chip{background:#17171B;border:1px solid #26262B;border-radius:999px}
+.train-scroll{scroll-snap-type:x mandatory} .train-scroll>*{scroll-snap-align:start}
+.train-scroll::-webkit-scrollbar{display:none} .train-scroll{scrollbar-width:none}
+:focus-visible{outline:2px solid #F97316;outline-offset:2px}
+</style>
+</head>
+<body class="text-white min-h-screen">
+<div class="max-w-2xl mx-auto px-4">
+
+  <header class="navbar px-0 py-4">
+    <div class="flex items-center gap-2.5">
+      <img src="icon.svg" alt="" class="w-9 h-9 rounded-[10px]" />
+      <div class="leading-tight"><p class="font-extrabold tracking-wide">Trem de Bolso</p><p class="text-[11px] text-zinc-400">São Paulo · Trem Metropolitano</p></div>
+    </div>
+    <a href="https://github.com/alexjjassuncao/trem-de-bolso" class="btn btn-sm btn-outline border-zinc-700 text-zinc-200" style="text-decoration:none">GitHub ↗</a>
+  </header>
+
+  <section class="pt-4 pb-2">
+    <h1 class="text-[28px] leading-tight font-black tracking-tight">Mapas de via permanente,<br/>no seu bolso.</h1>
+    <p class="text-zinc-400 text-sm mt-2 max-w-md">Consulte diagramas de via, fichas da frota, pátios e oficinas e os princípios de operação dos AMV das linhas 8, 9, 11, 12 e 13 — direto no navegador, sem instalação.</p>
+    <div class="flex flex-wrap gap-2 mt-4 text-xs text-zinc-300">
+      <span class="badge badge-outline badge-lg gap-1.5 py-3"><strong>5</strong> linhas</span>
+      <span class="badge badge-outline badge-lg gap-1.5 py-3"><strong>79</strong> estações</span>
+      <span class="badge badge-outline badge-lg gap-1.5 py-3"><strong>14</strong> séries e locomotivas</span>
+      <span class="badge badge-primary badge-lg gap-1.5 py-3">São Paulo · SP</span>
+    </div>
+  </section>
+
+  <section class="mt-5">
+    <label for="busca" class="sr-only">Buscar estação</label>
+    <input id="busca" type="search" autocomplete="off" placeholder="Buscar estação — ex.: Tatuapé, Varginha, Cecap, Osasco..."
+      class="input input-bordered w-full h-[52px] bg-[#121215] rounded-2xl text-sm placeholder:text-zinc-500 focus:border-orange-500" />
+    <div id="resultados" class="mt-2 flex flex-col gap-1.5"></div>
+  </section>
+
+  <div class="divider"></div>
+  <section class="mt-2">
+    <div class="flex items-end justify-between mb-3">
+      <h2 class="text-sm font-extrabold tracking-[0.18em] text-zinc-200">TRENS E LOCOMOTIVAS</h2>
+      <a href="trens.html" class="text-xs text-orange-400 font-semibold" style="text-decoration:none">Fichas completas →</a>
+    </div>
+    <div id="trainRow" class="train-scroll flex gap-2.5 overflow-x-auto pb-1 -mx-4 px-4"></div>
+  </section>
+
+  <section class="mt-9 pb-4">
+    <h2 class="text-sm font-extrabold tracking-[0.18em] text-zinc-200 mb-3">VIA PERMANENTE</h2>
+    <div class="flex flex-col gap-2.5" id="lineList"></div>
+    <div class="grid grid-cols-2 gap-2.5 mt-2.5">
+      <a href="patios.html" class="lcard p-4 block" style="text-decoration:none">
+        <p class="font-extrabold">Pátios e Oficinas</p>
+        <p class="text-xs text-zinc-400 mt-1">Roosevelt, Presidente Altino, Lapa, Grajaú, Manoel Feio e mais 9</p>
+        <p class="text-orange-400 text-xs font-semibold mt-2">Abrir →</p>
+      </a>
+      <a href="amv.html" class="lcard p-4 block" style="text-decoration:none">
+        <p class="font-extrabold">AMV — Operação</p>
+        <p class="text-xs text-zinc-400 mt-1">Agulhas, coração, travador e travessões, com diagrama</p>
+        <p class="text-orange-400 text-xs font-semibold mt-2">Abrir →</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="mt-9 pb-4">
+    <h2 class="text-sm font-extrabold tracking-[0.18em] text-zinc-200 mb-3">OPERAÇÃO E MANUAIS</h2>
+    <div class="grid grid-cols-2 gap-2.5">
+      <a href="trens.html" class="lcard p-4 block" style="text-decoration:none">
+        <p class="font-extrabold">Manuais das Séries</p>
+        <p class="text-xs text-zinc-400 mt-1">Características e falhas das séries 7000 a 2500 e das locomotivas</p>
+        <p class="text-orange-400 text-xs font-semibold mt-2">Abrir →</p>
+      </a>
+      <a href="ddus.html" class="lcard p-4 block" style="text-decoration:none">
+        <p class="font-extrabold">Terminal DDU</p>
+        <p class="text-xs text-zinc-400 mt-1">Manual do terminal do maquinista (DDUS/TCMS)</p>
+        <p class="text-orange-400 text-xs font-semibold mt-2">Abrir →</p>
+      </a>
+      <a href="reboque.html" class="lcard p-4 block" style="text-decoration:none">
+        <p class="font-extrabold">Reboque por Locomotiva</p>
+        <p class="text-xs text-zinc-400 mt-1">Adaptadores, orientações e cuidados por série</p>
+        <p class="text-orange-400 text-xs font-semibold mt-2">Abrir →</p>
+      </a>
+      <a href="recolhe.html" class="lcard p-4 block" style="text-decoration:none">
+        <p class="font-extrabold">Recolhe de Trem</p>
+        <p class="text-xs text-zinc-400 mt-1">Reboque de TUE por locomotiva diesel (ViaMobilidade)</p>
+        <p class="text-orange-400 text-xs font-semibold mt-2">Abrir →</p>
+      </a>
+    </div>
+  </section>
+
+  <footer class="border-t border-zinc-800/80 py-5 mt-2 pb-8">
+    <p class="text-[11px] leading-relaxed text-zinc-500">O Trem de Bolso é uma ferramenta independente de consulta, sem vínculo com CPTM, ViaMobilidade ou Trivia Trens. Parte dos diagramas e manuais reproduz o conteúdo do app Trem de Bolso 3; os demais são esquemáticos, elaborados a partir de fontes públicas. Nada aqui substitui documentos oficiais de sinalização.</p>
+    <p class="text-[11px] text-zinc-600 mt-2">© 2026 Trem de Bolso · Via permanente do trem metropolitano de São Paulo</p>
+  </footer>
+</div>
+<script>
+const STATIONS = [
+ {
+  "name": "Amador Bueno",
+  "code": "ABU",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-ABU"
+ },
+ {
+  "name": "Ambuitá",
+  "code": "AMB",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-AMB"
+ },
+ {
+  "name": "Santa Rita",
+  "code": "SRT",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-SRT"
+ },
+ {
+  "name": "Itapevi",
+  "code": "IPV",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-IPV"
+ },
+ {
+  "name": "Engenheiro Cardoso",
+  "code": "ECD",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-ECD"
+ },
+ {
+  "name": "Sagrado Coração",
+  "code": "SCO",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-SCO"
+ },
+ {
+  "name": "Jandira",
+  "code": "JDI",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-JDI"
+ },
+ {
+  "name": "Jardim Silveira",
+  "code": "JSI",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-JSI"
+ },
+ {
+  "name": "Jardim Belval",
+  "code": "JBE",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-JBE"
+ },
+ {
+  "name": "Barueri",
+  "code": "BRU",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-BRU"
+ },
+ {
+  "name": "Antônio João",
+  "code": "AJO",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-AJO"
+ },
+ {
+  "name": "Santa Terezinha",
+  "code": "STE",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-STE"
+ },
+ {
+  "name": "Carapicuíba",
+  "code": "CPB",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-CPB"
+ },
+ {
+  "name": "General Miguel Costa",
+  "code": "GMC",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-GMC"
+ },
+ {
+  "name": "Quitaúna",
+  "code": "QTU",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-QTU"
+ },
+ {
+  "name": "Comandante Sampaio",
+  "code": "CSA",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-CSA"
+ },
+ {
+  "name": "Osasco",
+  "code": "OSA",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-OSA"
+ },
+ {
+  "name": "Presidente Altino",
+  "code": "PAL",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-PAL"
+ },
+ {
+  "name": "Imperatriz Leopoldina",
+  "code": "ILE",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-ILE"
+ },
+ {
+  "name": "Domingos de Moraes",
+  "code": "DMO",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-DMO"
+ },
+ {
+  "name": "Lapa",
+  "code": "LAP",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-LAP"
+ },
+ {
+  "name": "Palmeiras-Barra Funda",
+  "code": "BFU",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-BFU"
+ },
+ {
+  "name": "Júlio Prestes",
+  "code": "JPR",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-JPR"
+ },
+ {
+  "name": "Varginha",
+  "code": "VAG",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-VAG"
+ },
+ {
+  "name": "Bruno Covas / Mendes-Vila Natal",
+  "code": "MVN",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-MVN"
+ },
+ {
+  "name": "Grajaú",
+  "code": "GRA",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-GRA"
+ },
+ {
+  "name": "Primavera-Interlagos",
+  "code": "INT",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-INT"
+ },
+ {
+  "name": "Autódromo",
+  "code": "AUT",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-AUT"
+ },
+ {
+  "name": "Jurubatuba",
+  "code": "JUR",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-JUR"
+ },
+ {
+  "name": "Socorro",
+  "code": "SOC",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-SOC"
+ },
+ {
+  "name": "Santo Amaro",
+  "code": "SAM",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-SAM"
+ },
+ {
+  "name": "João Dias",
+  "code": "JOD",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-JOD"
+ },
+ {
+  "name": "Granja Julieta",
+  "code": "GJT",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-GJT"
+ },
+ {
+  "name": "Morumbi",
+  "code": "MRB",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-MRB"
+ },
+ {
+  "name": "Berrini",
+  "code": "BRR",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-BRR"
+ },
+ {
+  "name": "Vila Olímpia",
+  "code": "VOL",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-VOL"
+ },
+ {
+  "name": "Cidade Jardim",
+  "code": "CJD",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-CJD"
+ },
+ {
+  "name": "Hebraica-Rebouças",
+  "code": "HBR",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-HBR"
+ },
+ {
+  "name": "Pinheiros",
+  "code": "PIN",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-PIN"
+ },
+ {
+  "name": "Cidade Universitária",
+  "code": "USP",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-USP"
+ },
+ {
+  "name": "Villa Lobos-Jaguaré",
+  "code": "JAG",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-JAG"
+ },
+ {
+  "name": "Ceasa",
+  "code": "CEA",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-CEA"
+ },
+ {
+  "name": "Presidente Altino",
+  "code": "PAL",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-PAL"
+ },
+ {
+  "name": "Osasco",
+  "code": "OSA",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-OSA"
+ },
+ {
+  "name": "Calmon Viana",
+  "code": "CVN",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-CVN"
+ },
+ {
+  "name": "Aracaré",
+  "code": "ARC",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-ARC"
+ },
+ {
+  "name": "Itaquaquecetuba",
+  "code": "IQC",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-IQC"
+ },
+ {
+  "name": "Engenheiro Manoel Feio",
+  "code": "EMF",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-EMF"
+ },
+ {
+  "name": "Jardim Romano",
+  "code": "JRO",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-JRO"
+ },
+ {
+  "name": "Itaim Paulista",
+  "code": "ITI",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-ITI"
+ },
+ {
+  "name": "Jardim Helena-Vila Mara",
+  "code": "JHE",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-JHE"
+ },
+ {
+  "name": "São Miguel Paulista",
+  "code": "SMP",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-SMP"
+ },
+ {
+  "name": "Comendador Ermelino",
+  "code": "ERM",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-ERM"
+ },
+ {
+  "name": "USP Leste",
+  "code": "USL",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-USL"
+ },
+ {
+  "name": "Engenheiro Goulart",
+  "code": "EGO",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-EGO"
+ },
+ {
+  "name": "Tatuapé",
+  "code": "TAT",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-TAT"
+ },
+ {
+  "name": "Brás",
+  "code": "BAS",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-BAS"
+ },
+ {
+  "name": "Aeroporto-Guarulhos",
+  "code": "AGU",
+  "line": "Linha 13 · Jade",
+  "color": "#34D399",
+  "href": "linha-13.html#station-AGU"
+ },
+ {
+  "name": "Guarulhos-Cecap",
+  "code": "GCE",
+  "line": "Linha 13 · Jade",
+  "color": "#34D399",
+  "href": "linha-13.html#station-GCE"
+ },
+ {
+  "name": "Engenheiro Goulart",
+  "code": "EGO",
+  "line": "Linha 13 · Jade",
+  "color": "#34D399",
+  "href": "linha-13.html#station-EGO"
+ },
+ {
+  "name": "Luz",
+  "code": "LUZ",
+  "line": "Linha 13 · Jade",
+  "color": "#34D399",
+  "href": "linha-13.html#station-LUZ"
+ },
+ {
+  "name": "Palmeiras-Barra Funda",
+  "code": "BFU",
+  "line": "Linha 13 · Jade",
+  "color": "#34D399",
+  "href": "linha-13.html#station-BFU"
+ },
+ {
+  "name": "Estudantes",
+  "code": "EST",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-EST"
+ },
+ {
+  "name": "Mogi das Cruzes",
+  "code": "MOG",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-MOG"
+ },
+ {
+  "name": "Brás Cubas",
+  "code": "BCB",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-BCB"
+ },
+ {
+  "name": "Jundiapeba",
+  "code": "JPB",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-JPB"
+ },
+ {
+  "name": "Suzano",
+  "code": "SUZ",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-SUZ"
+ },
+ {
+  "name": "Calmon Viana",
+  "code": "CVN",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-CVN"
+ },
+ {
+  "name": "Poá",
+  "code": "POA",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-POA"
+ },
+ {
+  "name": "Ferraz de Vasconcelos",
+  "code": "FRR",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-FRR"
+ },
+ {
+  "name": "Antônio Gianetti Neto",
+  "code": "AGN",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-AGN"
+ },
+ {
+  "name": "Guaianases",
+  "code": "GUA",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-GUA"
+ },
+ {
+  "name": "José Bonifácio",
+  "code": "JBO",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-JBO"
+ },
+ {
+  "name": "Dom Bosco",
+  "code": "DBO",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-DBO"
+ },
+ {
+  "name": "Corinthians-Itaquera",
+  "code": "ITQ",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-ITQ"
+ },
+ {
+  "name": "Tatuapé",
+  "code": "TAT",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-TAT"
+ },
+ {
+  "name": "Brás",
+  "code": "BAS",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-BAS"
+ },
+ {
+  "name": "Luz",
+  "code": "LUZ",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-LUZ"
+ },
+ {
+  "name": "Palmeiras-Barra Funda",
+  "code": "BFU",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-BFU"
+ }
+];
+const LINES = [
+ {n:'8', nome:'Diamante', cor:'#9CA3AF', rota:'Amador Bueno → Júlio Prestes', est:'23 estações', href:'linha-8.html'},
+ {n:'9', nome:'Esmeralda', cor:'#2DD4BF', rota:'Varginha → Osasco', est:'21 estações', href:'linha-9.html'},
+ {n:'11', nome:'Coral', cor:'#FB923C', rota:'Estudantes → Barra Funda', est:'17 estações · diagrama completo', href:'linha-11.html'},
+ {n:'12', nome:'Safira', cor:'#60A5FA', rota:'Calmon Viana → Brás', est:'13 estações', href:'linha-12.html'},
+ {n:'13', nome:'Jade', cor:'#34D399', rota:'Eng. Goulart → Aeroporto + Expresso', est:'3 estações + expresso', href:'linha-13.html'},
+];
+document.getElementById('lineList').innerHTML = LINES.map(l=>`
+ <a href="${l.href}" class="lcard flex items-center gap-3.5 p-4" style="text-decoration:none">
+   <span class="w-11 h-11 rounded-xl flex items-center justify-center font-black text-lg shrink-0" style="background:${l.cor}22;color:${l.cor};border:1px solid ${l.cor}55">${l.n}</span>
+   <span class="flex-1 min-w-0">
+     <span class="block font-extrabold">Linha ${l.n} · ${l.nome}</span>
+     <span class="block text-xs text-zinc-400 truncate">${l.rota}</span>
+   </span>
+   <span class="text-right shrink-0"><span class="block text-[11px] text-zinc-400">${l.est}</span><span class="text-orange-400 text-sm font-bold">→</span></span>
+ </a>`).join('');
+
+const TRAINS = [
+ ['serie-7000','Série 7000','CAF · 2009','#9CA3AF'],['serie-7500','Série 7500','CAF · 2010','#60A5FA'],
+ ['serie-8000','Série 8000','CAF · 2011','#FB923C'],['serie-8500','Série 8500','CAF · 2013','#FB923C'],
+ ['serie-8900','Série 8900','Alstom · 2022','#2DD4BF'],['serie-9000','Série 9000','Alstom · 2012','#60A5FA'],
+ ['serie-9500','Série 9500','Hyundai Rotem · 2013','#F87171'],['serie-2500','Série 2500','CRRC · 2019','#34D399'],
+ ['ge-u20c','GE U20C','Locomotiva de carga','#FBBF24'],['ge-c30-7','GE C30-7','Locomotiva de carga','#FBBF24'],
+];
+const trainSvg = c => `<svg viewBox="0 0 220 62" class="w-full h-[62px]" aria-hidden="true">
+ <rect x="6" y="14" width="208" height="30" rx="9" fill="#1F1F23" stroke="#3F3F46"/>
+ <rect x="6" y="36" width="208" height="5" fill="${c}"/>
+ <rect x="18" y="20" width="120" height="10" rx="3" fill="#0A0A0B"/>
+ <rect x="146" y="20" width="22" height="10" rx="3" fill="#0A0A0B"/>
+ <rect x="182" y="18" width="24" height="14" rx="4" fill="#0A0A0B"/>
+ <circle cx="42" cy="48" r="6" fill="#0A0A0B" stroke="#52525B"/><circle cx="178" cy="48" r="6" fill="#0A0A0B" stroke="#52525B"/>
+ <line x1="0" y1="56" x2="220" y2="56" stroke="#3F3F46" stroke-width="2"/></svg>`;
+document.getElementById('trainRow').innerHTML = TRAINS.map(([id,nome,sub,c])=>`
+ <a href="trens.html#${id}" class="lcard shrink-0 w-[218px] p-3" style="text-decoration:none">
+   ${trainSvg(c)}
+   <span class="block font-extrabold text-sm mt-1">${nome}</span>
+   <span class="block text-[11px] text-zinc-400">${sub}</span>
+ </a>`).join('');
+
+const busca = document.getElementById('busca'), box = document.getElementById('resultados');
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+busca.addEventListener('input', () => {
+  const q = norm(busca.value.trim());
+  if (q.length < 2) { box.innerHTML=''; return; }
+  const hits = STATIONS.filter(s => norm(s.name).includes(q) || norm(s.code)===q).slice(0,8);
+  box.innerHTML = hits.length ? hits.map(s=>`
+   <a href="${s.href}" class="lcard flex items-center gap-3 px-3.5 py-2.5" style="text-decoration:none">
+     <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${s.color}"></span>
+     <span class="flex-1 min-w-0"><span class="block font-bold text-sm truncate">${s.name}</span><span class="block text-[11px] text-zinc-400">${s.line}</span></span>
+     <span class="text-[11px] font-bold text-zinc-300 bg-zinc-800 px-2 py-0.5 rounded">${s.code}</span>
+   </a>`).join('')
+  : '<p class="text-xs text-zinc-500 px-1 py-1">Nenhuma estação encontrada.</p>';
+});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>

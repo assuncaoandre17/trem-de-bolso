@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="trem">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trens e Locomotivas | Trem de Bolso</title>
+<link rel="manifest" href="manifest.json" /><meta name="theme-color" content="#000000" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
+<style id="tema-trem">
+[data-theme="trem"]{
+  --p:24 95% 53%; --pc:0 0% 100%;
+  --s:174 72% 40%; --sc:0 0% 100%;
+  --a:217 91% 60%; --ac:0 0% 100%;
+  --n:240 5% 16%; --nc:240 6% 90%;
+  --b1:240 6% 4%; --b2:240 6% 7%; --b3:240 6% 11%; --bc:240 6% 95%;
+  --in:217 91% 60%; --inc:0 0% 100%;
+  --su:142 71% 45%; --suc:0 0% 100%;
+  --wa:48 96% 53%; --wac:240 6% 10%;
+  --er:0 84% 60%; --erc:0 0% 100%;
+  --rounded-box:1rem; --rounded-btn:.75rem; --rounded-badge:.5rem; --border-btn:1px;
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>html{font-family:'Inter',sans-serif;background:#000}</style>
+<style id="refino-profissional">html{-webkit-font-smoothing:antialiased}body{background:radial-gradient(1200px 500px at 50% -10%,#1C1C21 0%,#000 55%)!important}section,a.bg-zinc-900{border-radius:16px!important}</style>
+</head>
+<body class="bg-black text-white min-h-screen">
+<header class="sticky top-0 z-50 bg-zinc-950/95 backdrop-blur border-b border-zinc-800 px-4 py-3 flex items-center gap-2">
+  <a href="index.html" class="text-white/90 font-bold text-lg" style="text-decoration:none">&larr;</a>
+  <h1 class="font-extrabold tracking-wide">TRENS E LOCOMOTIVAS</h1>
+</header>
+<main class="max-w-3xl mx-auto px-4 py-4 pb-16">
+<p class="text-xs text-zinc-500 mb-4">Fichas das frotas do trem metropolitano de São Paulo. As fotos e os manuais de características e de falhas são do app Trem de Bolso 3; os demais dados, de fontes públicas (Wikipédia, dez/2026).</p>
+<div id="list" class="flex flex-col gap-3"></div>
+
+<h2 class="font-extrabold tracking-wide mt-8 mb-3">LOCOMOTIVAS DE CARGA — VIAS COMPARTILHADAS</h2>
+<p class="text-sm text-zinc-400 mb-3">No trecho leste (Luz/Brás → Estudantes/Mogi), as linhas 11 e 12 dividem a ferrovia com os cargueiros da MRS Logística. São as locomotivas que aparecem nos diagramas como “via MRS / via segregada”.</p>
+<div id="locos" class="flex flex-col gap-3"></div>
+</main>
+<script>
+const TRAINS = [
+ {id:'serie-7000', nome:'Trem série 7000', foto:'img/serie-7000.jpg', caract:'manual-7000-caracteristicas.html', falhas:'manual-7000-falhas.html', fab:'CAF', anos:'2009–2011', linhas:'Linhas 8 - Diamante e 9 - Esmeralda', frota:'38 trens · 304 carros · 8 carros por trem', vmax:'100 km/h', nota:'Primeira grande frota moderna da CPTM; hoje é a base das linhas concedidas à ViaMobilidade.'},
+ {id:'serie-7500', nome:'Trem série 7500', fab:'CAF', anos:'2010–2011', linhas:'Linha 12 - Safira (e histórico nas linhas 8/9)', frota:'8 trens · 64 carros', vmax:'100 km/h', nota:'Irmã da série 7000 — a diferença é o arranjo interno dos assentos.'},
+ {id:'serie-8000', nome:'Trem série 8000', caract:'manual-8000-caracteristicas.html', falhas:'manual-8000-falhas.html', fab:'CAF', anos:'2011–2013', linhas:'Linha 11 - Coral', frota:'36 trens · 288 carros', vmax:'100 km/h', nota:'Frota principal da Linha 11-Coral, em regime de locação à operadora.'},
+ {id:'serie-8500', nome:'Trem série 8500', foto:'img/serie-8500.jpg', caract:'manual-8500-caracteristicas.html', falhas:'manual-8500-falhas.html', fab:'CAF', anos:'2013–2019', linhas:'Linhas 11 - Coral, 12 - Safira e 10 - Turquesa', frota:'35 trens · 280 carros', vmax:'100 km/h', nota:'Evolução das séries 7000/8000, com máscara redesenhada.'},
+ {id:'serie-8900', nome:'Trem série 8900', foto:'img/serie-8900.jpg', caract:'manual-8900-caracteristicas.html', falhas:'manual-8900-falhas.html', ddus:true, fab:'Alstom', anos:'2022–2024', linhas:'Linhas 8 - Diamante e 9 - Esmeralda', frota:'36 trens encomendados pela ViaMobilidade', vmax:'90 km/h', nota:'Frota própria da concessionária das linhas 8 e 9, identificada por letras (Axxx).'},
+ {id:'serie-9000', nome:'Trem série 9000', foto:'img/serie-9000.jpg', caract:'manual-9000-caracteristicas.html', falhas:'manual-9000-falhas.html', ddus:true, fab:'Alstom', anos:'2012–2014', linhas:'Linha 12 - Safira', frota:'9 trens · 72 carros', vmax:'90 km/h', nota:'Série enxuta que opera na Safira ao lado das 7000/7500/8500.'},
+ {id:'serie-9500', nome:'Trem série 9500', foto:'img/serie-9500.jpg', caract:'manual-9500-caracteristicas.html', falhas:'manual-9500-falhas.html', fab:'Hyundai Rotem', anos:'2013–2019', linhas:'Linha 7 - Rubi', frota:'—', vmax:'90 km/h', nota:'Frota da Linha 7, hoje operada pela TIC Trens (identificação D7xx).'},
+ {id:'serie-2500', nome:'Trem série 2500', foto:'img/serie-2500.jpg', caract:'manual-2500-caracteristicas.html', falhas:'manual-2500-falhas.html', fab:'CRRC Qingdao Sifang', anos:'2019–2020', linhas:'Linha 13 - Jade', frota:'8 trens · 64 carros', vmax:'90 km/h', nota:'Trens do aeroporto: têm porta-bagagens e espaço para malas.'},
+ {id:'serie-2070', nome:'Trem série 2070', fab:'Alstom / Bombardier / CAF', anos:'2007–2008', linhas:'Linha 10 - Turquesa', frota:'6 trens · 48 carros', vmax:'100 km/h', nota:'Série de transição dos anos 2000, já passou pelas linhas 8, 9 e 12.'},
+ {id:'serie-5400', nome:'Trem série 5400', foto:'img/serie-5400.jpg', caract:'manual-5400-caracteristicas.html', falhas:'manual-5400-falhas.html', fab:'Francorail / Cobrasma (reforma da série 5000)', anos:'Reformados p/ 2014', linhas:'Extensão Itapevi ↔ Amador Bueno (Linha 8)', frota:'6 trens · 24 carros · 4 carros por trem', vmax:'100 km/h', nota:'Atende a extensão operacional da Linha 8, com tarifa gratuita no trecho.'},
+];
+const LOCOS = [
+ {id:'ge-u20c', nome:'Locomotiva GE U20C', foto:'img/loco-u20c.jpg', caract:'manual-u20-caracteristicas.html', falhas:'manual-u20-falhas.html', fab:'General Electric', anos:'—', linhas:'Carga MRS · vias compartilhadas do trecho leste', frota:'Diesel-elétrica · ~2.000 hp', vmax:'—', nota:'Locomotiva de menor porte, comum em manobras e cargueiros leves.'},
+ {id:'ge-c30-7', nome:'Locomotiva GE C30-7', fab:'General Electric', anos:'—', linhas:'Carga MRS · vias compartilhadas do trecho leste', frota:'Diesel-elétrica · ~3.000 hp', vmax:'—', nota:'Clássica da GE nos cargueiros pesados que passam por Mogi das Cruzes e Estudantes.'},
+ {id:'emd-sd40', nome:'Locomotiva EMD SD40-2', fab:'Electro-Motive Division', anos:'—', linhas:'Carga MRS · corredores de carga de SP', frota:'Diesel-elétrica · ~3.000 hp', vmax:'—', nota:'Uma das locomotivas de carga mais difundidas do Brasil.'},
+ {id:'ge-dash9', nome:'Locomotiva GE Dash 9-40CW', fab:'General Electric', anos:'—', linhas:'Carga MRS · corredores de carga de SP', frota:'Diesel-elétrica · ~4.000 hp', vmax:'—', nota:'Geração mais moderna da frota de carga que divide via com o metropolitano no leste.'},
+ {id:'loco-u12c', nome:'Locomotiva GE U12C', fab:'General Electric', anos:'—', linhas:'Carga e manobras · material do Trem de Bolso 3', frota:'Diesel-elétrica', vmax:'—', nota:'Manual de características e de falhas disponível abaixo, a partir do app Trem de Bolso 3.', foto:'img/loco-u12c.jpg', caract:'manual-u12-caracteristicas.html', falhas:'manual-u12-falhas.html'},
+ {id:'loco-g8', nome:'Locomotiva EMD G8', fab:'Electro-Motive Division', anos:'—', linhas:'Carga e manobras · material do Trem de Bolso 3', frota:'Diesel-elétrica', vmax:'—', nota:'Manual de características e de falhas disponível abaixo, a partir do app Trem de Bolso 3.', foto:'img/loco-g8.jpg', caract:'manual-g8-caracteristicas.html', falhas:'manual-g8-falhas.html'},
+ {id:'loco-ac44', nome:'Locomotiva GE AC44i', fab:'General Electric', anos:'—', linhas:'Carga · material do Trem de Bolso 3', frota:'Diesel-elétrica AC', vmax:'—', nota:'Manual de características e de falhas disponível abaixo, a partir do app Trem de Bolso 3.', foto:'img/loco-ac44.jpg', caract:'manual-ac44-caracteristicas.html', falhas:'manual-ac44-falhas.html'},
+ {id:'loco-sd70', nome:'Locomotiva EMD SD70', fab:'Electro-Motive Division', anos:'—', linhas:'Carga · material do Trem de Bolso 3', frota:'Diesel-elétrica', vmax:'—', nota:'Manual de características e de falhas disponível abaixo, a partir do app Trem de Bolso 3.', foto:'img/loco-sd70.jpg', caract:'manual-sd70-caracteristicas.html', falhas:'manual-sd70-falhas.html'},
+ {id:'loco-510', nome:'Locomotiva GD-510', fab:'—', anos:'—', linhas:'Manobras · material do Trem de Bolso 3', frota:'Diesel-elétrica', vmax:'—', nota:'Manual de características e de falhas disponível abaixo, a partir do app Trem de Bolso 3.', foto:'img/loco-510.jpg', caract:'manual-510-caracteristicas.html', falhas:'manual-510-falhas.html'},
+];
+function card(t){
+ const links = [t.caract?`<a href="${t.caract}" class="btn btn-sm btn-outline border-zinc-600 text-zinc-100" style="text-decoration:none">Características</a>`:'',
+   t.falhas?`<a href="${t.falhas}" class="btn btn-sm btn-outline border-zinc-600 text-zinc-100" style="text-decoration:none">Falhas</a>`:'',
+   t.ddus?`<a href="ddus.html" class="btn btn-sm btn-outline border-zinc-600 text-zinc-100" style="text-decoration:none">Terminal DDU</a>`:''].filter(Boolean).join(' ');
+ return `<section id="${t.id}" class="bg-zinc-900 border border-zinc-800 rounded-xl p-4">
+  <h3 class="font-extrabold text-lg mb-2">${t.nome}</h3>
+  ${t.foto?`<img src="${t.foto}" alt="${t.nome}" loading="lazy" class="w-full h-auto rounded-lg border border-zinc-800 mb-3" onerror="this.style.display='none'" />`:''}
+  <div class="text-sm text-zinc-200 space-y-1">
+   <p><span class="text-zinc-400">Fabricante:</span> ${t.fab} · <span class="text-zinc-400">Anos:</span> ${t.anos}</p>
+   <p><span class="text-zinc-400">Linhas:</span> ${t.linhas}</p>
+   <p><span class="text-zinc-400">Frota:</span> ${t.frota} · <span class="text-zinc-400">Vel. máx.:</span> ${t.vmax}</p>
+   <p class="text-zinc-300 pt-1">${t.nota}</p>
+   ${links?`<div class="flex flex-wrap gap-2 pt-3">${links}</div>`:''}
+  </div></section>`;
+}
+document.getElementById('list').innerHTML = TRAINS.map(card).join('');
+document.getElementById('locos').innerHTML = LOCOS.map(card).join('');
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>

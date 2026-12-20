@@ -1,0 +1,555 @@
+[
+ {
+  "name": "Amador Bueno",
+  "code": "ABU",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-ABU"
+ },
+ {
+  "name": "Ambuitá",
+  "code": "AMB",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-AMB"
+ },
+ {
+  "name": "Santa Rita",
+  "code": "SRT",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-SRT"
+ },
+ {
+  "name": "Itapevi",
+  "code": "IPV",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-IPV"
+ },
+ {
+  "name": "Engenheiro Cardoso",
+  "code": "ECD",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-ECD"
+ },
+ {
+  "name": "Sagrado Coração",
+  "code": "SCO",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-SCO"
+ },
+ {
+  "name": "Jandira",
+  "code": "JDI",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-JDI"
+ },
+ {
+  "name": "Jardim Silveira",
+  "code": "JSI",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-JSI"
+ },
+ {
+  "name": "Jardim Belval",
+  "code": "JBE",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-JBE"
+ },
+ {
+  "name": "Barueri",
+  "code": "BRU",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-BRU"
+ },
+ {
+  "name": "Antônio João",
+  "code": "AJO",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-AJO"
+ },
+ {
+  "name": "Santa Terezinha",
+  "code": "STE",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-STE"
+ },
+ {
+  "name": "Carapicuíba",
+  "code": "CPB",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-CPB"
+ },
+ {
+  "name": "General Miguel Costa",
+  "code": "GMC",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-GMC"
+ },
+ {
+  "name": "Quitaúna",
+  "code": "QTU",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-QTU"
+ },
+ {
+  "name": "Comandante Sampaio",
+  "code": "CSA",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-CSA"
+ },
+ {
+  "name": "Osasco",
+  "code": "OSA",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-OSA"
+ },
+ {
+  "name": "Presidente Altino",
+  "code": "PAL",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-PAL"
+ },
+ {
+  "name": "Imperatriz Leopoldina",
+  "code": "ILE",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-ILE"
+ },
+ {
+  "name": "Domingos de Moraes",
+  "code": "DMO",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-DMO"
+ },
+ {
+  "name": "Lapa",
+  "code": "LAP",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-LAP"
+ },
+ {
+  "name": "Palmeiras-Barra Funda",
+  "code": "BFU",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-BFU"
+ },
+ {
+  "name": "Júlio Prestes",
+  "code": "JPR",
+  "line": "Linha 8 · Diamante",
+  "color": "#9CA3AF",
+  "href": "linha-8.html#station-JPR"
+ },
+ {
+  "name": "Varginha",
+  "code": "VAG",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-VAG"
+ },
+ {
+  "name": "Bruno Covas / Mendes-Vila Natal",
+  "code": "MVN",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-MVN"
+ },
+ {
+  "name": "Grajaú",
+  "code": "GRA",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-GRA"
+ },
+ {
+  "name": "Primavera-Interlagos",
+  "code": "INT",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-INT"
+ },
+ {
+  "name": "Autódromo",
+  "code": "AUT",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-AUT"
+ },
+ {
+  "name": "Jurubatuba",
+  "code": "JUR",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-JUR"
+ },
+ {
+  "name": "Socorro",
+  "code": "SOC",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-SOC"
+ },
+ {
+  "name": "Santo Amaro",
+  "code": "SAM",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-SAM"
+ },
+ {
+  "name": "João Dias",
+  "code": "JOD",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-JOD"
+ },
+ {
+  "name": "Granja Julieta",
+  "code": "GJT",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-GJT"
+ },
+ {
+  "name": "Morumbi",
+  "code": "MRB",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-MRB"
+ },
+ {
+  "name": "Berrini",
+  "code": "BRR",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-BRR"
+ },
+ {
+  "name": "Vila Olímpia",
+  "code": "VOL",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-VOL"
+ },
+ {
+  "name": "Cidade Jardim",
+  "code": "CJD",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-CJD"
+ },
+ {
+  "name": "Hebraica-Rebouças",
+  "code": "HBR",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-HBR"
+ },
+ {
+  "name": "Pinheiros",
+  "code": "PIN",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-PIN"
+ },
+ {
+  "name": "Cidade Universitária",
+  "code": "USP",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-USP"
+ },
+ {
+  "name": "Villa Lobos-Jaguaré",
+  "code": "JAG",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-JAG"
+ },
+ {
+  "name": "Ceasa",
+  "code": "CEA",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-CEA"
+ },
+ {
+  "name": "Presidente Altino",
+  "code": "PAL",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-PAL"
+ },
+ {
+  "name": "Osasco",
+  "code": "OSA",
+  "line": "Linha 9 · Esmeralda",
+  "color": "#2DD4BF",
+  "href": "linha-9.html#station-OSA"
+ },
+ {
+  "name": "Calmon Viana",
+  "code": "CVN",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-CVN"
+ },
+ {
+  "name": "Aracaré",
+  "code": "ARC",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-ARC"
+ },
+ {
+  "name": "Itaquaquecetuba",
+  "code": "IQC",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-IQC"
+ },
+ {
+  "name": "Engenheiro Manoel Feio",
+  "code": "EMF",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-EMF"
+ },
+ {
+  "name": "Jardim Romano",
+  "code": "JRO",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-JRO"
+ },
+ {
+  "name": "Itaim Paulista",
+  "code": "ITI",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-ITI"
+ },
+ {
+  "name": "Jardim Helena-Vila Mara",
+  "code": "JHE",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-JHE"
+ },
+ {
+  "name": "São Miguel Paulista",
+  "code": "SMP",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-SMP"
+ },
+ {
+  "name": "Comendador Ermelino",
+  "code": "ERM",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-ERM"
+ },
+ {
+  "name": "USP Leste",
+  "code": "USL",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-USL"
+ },
+ {
+  "name": "Engenheiro Goulart",
+  "code": "EGO",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-EGO"
+ },
+ {
+  "name": "Tatuapé",
+  "code": "TAT",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-TAT"
+ },
+ {
+  "name": "Brás",
+  "code": "BAS",
+  "line": "Linha 12 · Safira",
+  "color": "#60A5FA",
+  "href": "linha-12.html#station-BAS"
+ },
+ {
+  "name": "Aeroporto-Guarulhos",
+  "code": "AGU",
+  "line": "Linha 13 · Jade",
+  "color": "#34D399",
+  "href": "linha-13.html#station-AGU"
+ },
+ {
+  "name": "Guarulhos-Cecap",
+  "code": "GCE",
+  "line": "Linha 13 · Jade",
+  "color": "#34D399",
+  "href": "linha-13.html#station-GCE"
+ },
+ {
+  "name": "Engenheiro Goulart",
+  "code": "EGO",
+  "line": "Linha 13 · Jade",
+  "color": "#34D399",
+  "href": "linha-13.html#station-EGO"
+ },
+ {
+  "name": "Luz",
+  "code": "LUZ",
+  "line": "Linha 13 · Jade",
+  "color": "#34D399",
+  "href": "linha-13.html#station-LUZ"
+ },
+ {
+  "name": "Palmeiras-Barra Funda",
+  "code": "BFU",
+  "line": "Linha 13 · Jade",
+  "color": "#34D399",
+  "href": "linha-13.html#station-BFU"
+ },
+ {
+  "name": "Estudantes",
+  "code": "EST",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-EST"
+ },
+ {
+  "name": "Mogi das Cruzes",
+  "code": "MOG",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-MOG"
+ },
+ {
+  "name": "Brás Cubas",
+  "code": "BCB",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-BCB"
+ },
+ {
+  "name": "Jundiapeba",
+  "code": "JPB",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-JPB"
+ },
+ {
+  "name": "Suzano",
+  "code": "SUZ",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-SUZ"
+ },
+ {
+  "name": "Calmon Viana",
+  "code": "CVN",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-CVN"
+ },
+ {
+  "name": "Poá",
+  "code": "POA",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-POA"
+ },
+ {
+  "name": "Ferraz de Vasconcelos",
+  "code": "FRR",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-FRR"
+ },
+ {
+  "name": "Antônio Gianetti Neto",
+  "code": "AGN",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-AGN"
+ },
+ {
+  "name": "Guaianases",
+  "code": "GUA",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-GUA"
+ },
+ {
+  "name": "José Bonifácio",
+  "code": "JBO",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-JBO"
+ },
+ {
+  "name": "Dom Bosco",
+  "code": "DBO",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-DBO"
+ },
+ {
+  "name": "Corinthians-Itaquera",
+  "code": "ITQ",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-ITQ"
+ },
+ {
+  "name": "Tatuapé",
+  "code": "TAT",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-TAT"
+ },
+ {
+  "name": "Brás",
+  "code": "BAS",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-BAS"
+ },
+ {
+  "name": "Luz",
+  "code": "LUZ",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-LUZ"
+ },
+ {
+  "name": "Palmeiras-Barra Funda",
+  "code": "BFU",
+  "line": "Linha 11 · Coral",
+  "color": "#FB923C",
+  "href": "linha-11.html#station-BFU"
+ }
+]

@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="trem">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linha 11 - Coral | Mapa Unifilar Interativo</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#C2410C" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
+<style id="tema-trem">
+[data-theme="trem"]{
+  --p:24 95% 53%; --pc:0 0% 100%;
+  --s:174 72% 40%; --sc:0 0% 100%;
+  --a:217 91% 60%; --ac:0 0% 100%;
+  --n:240 5% 16%; --nc:240 6% 90%;
+  --b1:240 6% 4%; --b2:240 6% 7%; --b3:240 6% 11%; --bc:240 6% 95%;
+  --in:217 91% 60%; --inc:0 0% 100%;
+  --su:142 71% 45%; --suc:0 0% 100%;
+  --wa:48 96% 53%; --wac:240 6% 10%;
+  --er:0 84% 60%; --erc:0 0% 100%;
+  --rounded-box:1rem; --rounded-btn:.75rem; --rounded-badge:.5rem; --border-btn:1px;
+}
+</style>
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* Configuração base e tema escuro inspirado no Trem de Bolso 3 */
+    :root {
+      --coral-top: #C2410C;
+      --coral-accent: #F04E23;
+      --station-orange: #FB923C;
+      --ur-blue: #3B82F6;
+      --radio-yellow: #FACC15;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #000000;
+      overflow-x: hidden;
+    }
+
+    /* Barra de rolagem discreta para o cabeçalho horizontal */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Contêiner com zoom dinâmico */
+    #mapZoomWrapper {
+      transform-origin: top center;
+      transition: transform 0.2s ease-out;
+    }
+
+    /* Efeito de destaque ao selecionar uma estação */
+    .station-card {
+      transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .station-card.active {
+      border-color: #F04E23 !important;
+      background-color: #160d09 !important;
+      box-shadow: 0 0 0 1px #F04E23, 0 8px 28px rgba(240, 78, 35, 0.22);
+    }
+
+    /* Estilo dos chips no cabeçalho */
+    .station-chip {
+      transition: all 0.2s ease;
+    }
+    .station-chip.active {
+      background-color: #111827 !important;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+    .station-chip.active .chip-code {
+      color: #ffffff !important;
+    }
+
+    /* Botão de upload de foto */
+    .upload-btn {
+      cursor: pointer;
+    }
+  </style>
+
+  <style id="refino-profissional">
+    html{-webkit-font-smoothing:antialiased}
+    body{background:radial-gradient(1200px 500px at 50% -10%,#221610 0%,#000 55%)!important}
+    .station-card{border-radius:16px!important;scroll-margin-top:124px;box-shadow:0 1px 2px rgba(0,0,0,.45)}
+    .station-chip{border-radius:10px!important}
+    #fixedHeader{box-shadow:0 8px 30px rgba(0,0,0,.45)}
+  </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col">
+
+  <!-- CABEÇALHO FIXO (Barra Coral + Lista das 17 Estações) -->
+  <header id="fixedHeader" class="fixed top-0 left-0 right-0 z-50 shadow-2xl">
+    <!-- 1. Barra Superior Coral/Laranja -->
+    <div class="bg-[#C2410C] px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <!-- Ícone SVG de trem -->
+        <svg class="w-6 h-6 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="3" width="16" height="14" rx="3" />
+          <path d="M4 11h16" />
+          <path d="M8 15h.01M16 15h.01" stroke-linecap="round" />
+          <path d="M7 17l-2 4M17 17l2 4" stroke-linecap="round" />
+        </svg>
+        <a href="index.html" title="Voltar" class="text-white/90 hover:text-white font-bold text-lg leading-none shrink-0" style="text-decoration:none">&larr;</a>
+        <h1 class="text-white font-extrabold text-base sm:text-lg tracking-wide truncate">
+          LINHA 11 - Coral
+        </h1>
+      </div>
+
+      <!-- Controles de Zoom (-, %, +) -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button
+          id="zoomOutBtn"
+          type="button"
+          title="Diminuir zoom"
+          class="bg-black/30 hover:bg-black/50 active:scale-95 text-white font-bold w-8 h-8 rounded-lg flex items-center justify-center text-lg transition"
+        >
+          −
+        </button>
+        <button
+          id="zoomResetBtn"
+          type="button"
+          title="Resetar zoom para 100%"
+          class="bg-black/30 hover:bg-black/50 active:scale-95 text-white font-semibold px-2.5 h-8 rounded-lg text-xs sm:text-sm min-w-[52px] transition"
+        >
+          100%
+        </button>
+        <button
+          id="zoomInBtn"
+          type="button"
+          title="Aumentar zoom"
+          class="bg-black/30 hover:bg-black/50 active:scale-95 text-white font-bold w-8 h-8 rounded-lg flex items-center justify-center text-lg transition"
+        >
+          +
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. Faixa Interativa com as 17 Estações (EST até BFU) -->
+    <nav
+      id="stationHeaderScroll"
+      aria-label="Estações da Linha 11 - Coral"
+      class="bg-white border-b-2 border-cyan-400 overflow-x-auto no-scrollbar"
+    >
+      <div id="stationChipsContainer" class="flex items-stretch gap-1.5 px-3 sm:px-4 py-2.5 min-w-max">
+        <!-- Os 17 botões são gerados dinamicamente via JavaScript -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- ESPAÇADOR PARA COMPENSAR O CABEÇALHO FIXO -->
+  <div id="headerSpacer" class="h-[108px] shrink-0"></div>
+
+  <!-- CONTEÚDO PRINCIPAL: MAPA VERTICAL CONTÍNUO -->
+  <main class="flex-1 w-full max-w-3xl mx-auto px-2 sm:px-4 pt-5 pb-28">
+    <!-- Pequena legenda operacional -->
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-zinc-400 px-1">
+      <div class="flex items-center gap-3 flex-wrap">
+        <span class="flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FB923C] inline-block"></span> Estação
+        </span>
+        <span class="flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 border border-[#3B82F6] inline-block"></span> UR / Sinalização
+        </span>
+        <span class="flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 bg-[#FACC15] inline-block rounded-sm"></span> Rádio / Alertas
+        </span>
+      </div>
+      <span class="text-zinc-500">Estudantes → Barra Funda</span>
+    </div>
+
+    <!-- Área com suporte a Zoom -->
+    <div id="mapZoomWrapper">
+      <div id="stationsList" class="flex flex-col">
+        <!-- Os 17 blocos das estações são gerados dinamicamente via JavaScript -->
+      </div>
+    </div>
+  </main>
+
+  <!-- RODAPÉ DE STATUS -->
+  <footer class="fixed bottom-0 left-0 right-0 bg-zinc-950/95 backdrop-blur border-t border-zinc-800 px-4 py-2 flex items-center justify-between text-xs z-40">
+    <div class="flex items-center gap-2 min-w-0">
+      <span class="w-2 h-2 rounded-full bg-[#F04E23] shrink-0"></span>
+      <span class="text-zinc-400">Estação ativa:</span>
+      <strong id="activeStationFooter" class="text-[#FB923C] truncate">EST — Estudantes</strong>
+    </div>
+    <button
+      id="scrollTopBtn"
+      type="button"
+      class="text-zinc-300 hover:text-white bg-zinc-800 hover:bg-zinc-700 px-2.5 py-1 rounded-md text-[11px] font-medium shrink-0 transition"
+    >
+      Topo ↑
+    </button>
+  </footer>
+
+  <!-- TOAST DE MENSAGEM (Substitui alert()) -->
+  <div
+    id="toastBox"
+    class="fixed top-[118px] left-1/2 -translate-x-1/2 bg-zinc-900 border border-[#F04E23] text-white text-xs font-medium px-4 py-2 rounded-full shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200 z-50"
+  ></div>
+
+  <script>
+    /**
+     * Dados completos das 17 estações da Linha 11 - Coral
+     * Ordem: Estudantes (EST) -> Palmeiras-Barra Funda (BFU)
+     */
+    const STATIONS = [
+      {
+        code: 'EST',
+        name: 'Estudantes',
+        km: 'Km 52,01',
+        barColor: '#F04E23',
+        platforms: '1, 2, 3, 4',
+        vias: 'Início MRS / Fim do trecho CPTM',
+        ur: '',
+        alerts: ['PN Estudantes', 'Sinal 10E', '4484'],
+        image: 'mapas/est.jpg',
+      },
+      {
+        code: 'MOG',
+        name: 'Mogi das Cruzes',
+        km: 'Km 48+885 / 49+417',
+        barColor: '#F04E23',
+        platforms: 'MDC 1, 2, 3, A, B',
+        vias: 'V1, V2, V3, VA, VB • Pátio de MDC',
+        ur: 'UR 37 / UR 38',
+        alerts: ['PN Deodato', 'PN Cabo Diogo', 'PN Campos Sales'],
+        image: 'mapas/mog.jpg',
+      },
+      {
+        code: 'BCB',
+        name: 'Brás Cubas',
+        km: 'Km 46,11',
+        barColor: '#F04E23',
+        platforms: 'BCB 1 e 2',
+        vias: 'V1 e V2',
+        ur: '',
+        alerts: ['PN Caravelas', 'Automáticos KM 44'],
+        image: 'mapas/bcb.jpg',
+      },
+      {
+        code: 'JPB',
+        name: 'Jundiapeba',
+        km: 'Km 42+027 / 42+723',
+        barColor: '#F04E23',
+        platforms: 'JPB 1 e 2',
+        vias: 'V1, V2, V3 • Área do Lavador',
+        ur: 'UR 35 / UR 36',
+        alerts: ['PN Jundiapeba (Km 42,28)', 'HT-20 s/ Travador'],
+        image: 'mapas/jpb.jpg',
+      },
+      {
+        code: 'SUZ',
+        name: 'Suzano',
+        km: 'Km 36+571 / 37+287',
+        barColor: '#F04E23',
+        platforms: 'SUZ 1, 2 e 3',
+        vias: 'V1, V2, V3 • Via Segregada MRS',
+        ur: 'UR 33 / UR 34',
+        alerts: ['Travessão Mizuno 6270', 'Viaduto MRS', 'Automáticos KM 39'],
+        image: 'mapas/suz.jpg',
+      },
+      {
+        code: 'CVN',
+        name: 'Calmon Viana',
+        km: 'Km 34+003 / 34+575',
+        barColor: '#2563EB', // Azul (Integração Linha 12)
+        platforms: 'CVN 1, 2, 3 e 4',
+        vias: 'V1, V2, V3 • Entrada/Saída Pátio CVN',
+        ur: 'UR 30 / UR 31 / UR 32',
+        alerts: ['Integração Linha 12', 'M23 (elétrico)', 'HT-20 4037/4038'],
+        image: 'mapas/cvn.jpg',
+      },
+      {
+        code: 'POA',
+        name: 'Poá',
+        km: 'Km 33,15',
+        barColor: '#F04E23',
+        platforms: 'POA 1 e 2',
+        vias: 'V1 e V2',
+        ur: '',
+        alerts: ['Automáticos KM 31', 'Sinais 4673–4676'],
+        image: 'mapas/poa.jpg',
+      },
+      {
+        code: 'FRR',
+        name: 'Ferraz de Vasconcelos',
+        km: 'Km 29+884 / 30+336',
+        barColor: '#F04E23',
+        platforms: 'FVC 1 e 2',
+        vias: 'V1 e V2',
+        ur: 'UR 28 / UR 29',
+        alerts: ['Sinais 2D, 2E, 4D e 4E'],
+        image: 'mapas/frr.jpg',
+      },
+      {
+        code: 'AGN',
+        name: 'Antônio Gianetti Neto',
+        km: 'Km 27,73',
+        barColor: '#F04E23',
+        platforms: 'AGN 1 e 2',
+        vias: 'V1 e V2',
+        ur: '',
+        alerts: ['Automáticos KM 27', 'Sinais 4723–4726'],
+        image: 'mapas/agn.jpg',
+      },
+      {
+        code: 'GUA',
+        name: 'Guaianases',
+        km: 'Km 24+018 / 24+415',
+        barColor: '#F04E23',
+        platforms: 'GUA 1, 2, 3 e 4',
+        vias: 'V1, V2, V3, V4 • P1–P4 (Desativadas)',
+        ur: 'UR 26 / UR 27',
+        alerts: ['Rádio 10 LIN 11 EL', 'Rádio 12 LIN 11 ET', 'Túnel'],
+        image: 'mapas/gua.jpg',
+      },
+      {
+        code: 'JBO',
+        name: 'José Bonifácio',
+        km: 'Km 22,33',
+        barColor: '#F04E23',
+        platforms: 'JBO 1 e 2',
+        vias: 'V1 e V2',
+        ur: '',
+        alerts: ['Túnel entre JBO e DOB'],
+        image: 'mapas/jbo.jpg',
+      },
+      {
+        code: 'DBO',
+        name: 'Dom Bosco',
+        km: 'Km 20,56',
+        barColor: '#F04E23',
+        platforms: 'DOB 1 e 2',
+        vias: 'V1 e V2',
+        ur: '',
+        alerts: ['Túnel entre DOB e ITQ'],
+        image: 'mapas/dbo.jpg',
+      },
+      {
+        code: 'ITQ',
+        name: 'Corinthians-Itaquera',
+        km: 'Km 18,17',
+        barColor: '#DC2626', // Vermelho
+        platforms: 'ITQ 1 e 2',
+        vias: 'V1 e V2',
+        ur: '',
+        alerts: ['Sinais 1D, 2D, 2E e 4D'],
+        image: 'mapas/itq.jpg',
+      },
+      {
+        code: 'TAT',
+        name: 'Tatuapé',
+        km: 'Km 6+579 / 8+371',
+        barColor: '#DC2626', // Vermelho
+        platforms: 'TAT 1, 2, 3 e 4',
+        vias: 'V1, V2, V3, V4 • Pátio do Belém',
+        ur: 'UR 17',
+        alerts: ['Eng. Sebastião Gualberto (Desativada)', 'WBS'],
+        image: 'mapas/tat.jpg',
+      },
+      {
+        code: 'BAS',
+        name: 'Brás',
+        km: 'Centro',
+        barColor: '#2563EB', // Azul
+        platforms: 'BAS 2, 3, 4, 5, 6, 7 e 8',
+        vias: 'V1, V2, V3, V4 • Oficina Rosevelt',
+        ur: '',
+        alerts: ['Descarrilhadeira', 'HT-20 s/ Travador', 'Ebilock / Alston'],
+        image: 'mapas/bas.jpg',
+      },
+      {
+        code: 'LUZ',
+        name: 'Luz',
+        km: 'Centro',
+        barColor: '#DB2777', // Rosa
+        platforms: 'LUZ 2, 3, 4 e 5',
+        vias: 'V1, V2, V3, V4 • Oficina LUZ',
+        ur: '',
+        alerts: ['Rádio 16 CAB ROTAS', 'Sinal em Elevado 58 / 60'],
+        image: 'mapas/luz.jpg',
+      },
+      {
+        code: 'BFU',
+        name: 'Palmeiras-Barra Funda',
+        km: 'Fim do trecho',
+        barColor: '#DC2626', // Vermelho
+        platforms: 'BFU 7, 8, 9 e 10',
+        vias: 'V2, V3, V4, V6 • Lavador de Trens (L5–L9)',
+        ur: '',
+        alerts: ['Rádio 32 Linha 8', 'Fim do Trecho'],
+        image: 'mapas/bfu.jpg',
+      },
+    ];
+
+    // Estado da aplicação
+    let activeCode = 'EST';
+    let currentZoom = 1;
+    let toastTimer = null;
+
+    // Referências do DOM
+    const chipsContainer = document.getElementById('stationChipsContainer');
+    const headerScroll = document.getElementById('stationHeaderScroll');
+    const stationsList = document.getElementById('stationsList');
+    const fixedHeader = document.getElementById('fixedHeader');
+    const headerSpacer = document.getElementById('headerSpacer');
+    const mapZoomWrapper = document.getElementById('mapZoomWrapper');
+    const activeStationFooter = document.getElementById('activeStationFooter');
+    const zoomResetBtn = document.getElementById('zoomResetBtn');
+    const toastBox = document.getElementById('toastBox');
+
+    /**
+     * Exibe um aviso rápido na tela sem usar alert()
+     */
+    function showToast(message) {
+      toastBox.textContent = message;
+      toastBox.classList.remove('opacity-0');
+      toastBox.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBox.classList.remove('opacity-100');
+        toastBox.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    /**
+     * Atualiza a altura do espaçador com base na altura real do cabeçalho fixo
+     */
+    function imgChain(img) {
+      if (img.dataset.removed) return;
+      const code = img.dataset.code || '';
+      const low = code.toLowerCase(), up = code.toUpperCase();
+      const urls = ['mapas/' + low + '.jpg', 'mapas/' + low + '.png', 'mapas/' + up + '.jpg', 'mapas/' + up + '.png'];
+      const step = parseInt(img.dataset.step || '1', 10);
+      if (step >= urls.length) { const w = img.closest('[id^="preview-wrap"]'); if (w) w.classList.add('hidden'); return; }
+      img.dataset.step = step + 1;
+      img.src = urls[step];
+    }
+
+    function syncHeaderSpacer() {
+      const h = fixedHeader.getBoundingClientRect().height;
+      headerSpacer.style.height = `${h}px`;
+    }
+
+    /**
+     * Gera o cabeçalho horizontal com todas as 17 siglas
+     */
+    function renderHeaderChips() {
+      chipsContainer.innerHTML = '';
+
+      STATIONS.forEach((station) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.code = station.code;
+        btn.className = `station-chip flex flex-col items-center justify-between w-[58px] sm:w-[64px] pt-2 rounded-md bg-zinc-100 hover:bg-zinc-200 overflow-hidden shrink-0 border border-zinc-200 ${
+          station.code === activeCode ? 'active' : ''
+        }`;
+
+        btn.innerHTML = `
+          <span class="chip-code text-[13px] font-extrabold text-zinc-900 tracking-tight mb-1.5 leading-none">
+            ${station.code}
+          </span>
+          <span class="w-full h-1.5" style="background-color: ${station.barColor};"></span>
+        `;
+
+        btn.addEventListener('click', () => selectStation(station.code, true));
+        chipsContainer.appendChild(btn);
+      });
+    }
+
+    /**
+     * Renderiza um diagrama unifilar SVG estilizado para cada estação
+     */
+    function buildTrackSvg(station, isFirst, isLast) {
+      const topLine = isFirst ? '' : '<line x1="22" y1="0" x2="22" y2="50" stroke="#FFFFFF" stroke-width="2.5" /><line x1="38" y1="0" x2="38" y2="50" stroke="#FFFFFF" stroke-width="2.5" />';
+      const bottomLine = isLast ? '' : '<line x1="22" y1="50" x2="22" y2="100" stroke="#FFFFFF" stroke-width="2.5" /><line x1="38" y1="50" x2="38" y2="100" stroke="#FFFFFF" stroke-width="2.5" />';
+
+      // AMV (aparelho de mudança de via) simbólico nas estações com pátio/UR
+      const amvLine = station.ur
+        ? '<line x1="22" y1="22" x2="38" y2="38" stroke="#FFFFFF" stroke-width="1.8" />'
+        : '';
+
+      const amvSym = station.ur
+        ? '<line x1="22" y1="14" x2="38" y2="46" stroke="#FFFFFF" stroke-width="1.8" />'
+        : '';
+      return `
+        <div class="relative w-11 sm:w-12 h-full shrink-0">
+          <svg viewBox="0 0 60 100" preserveAspectRatio="none" class="absolute inset-0 w-full h-full" aria-hidden="true">
+            ${topLine}
+            ${bottomLine}
+          </svg>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <svg viewBox="0 0 60 60" class="w-full h-auto" aria-hidden="true">
+              <line x1="22" y1="0" x2="22" y2="60" stroke="#FFFFFF" stroke-width="2.5" />
+              <line x1="38" y1="0" x2="38" y2="60" stroke="#FFFFFF" stroke-width="2.5" />
+              ${amvSym}
+              <rect x="13" y="20" width="6" height="20" rx="1" fill="none" stroke="#9CA3AF" stroke-width="1.2" />
+              <rect x="41" y="20" width="6" height="20" rx="1" fill="none" stroke="#9CA3AF" stroke-width="1.2" />
+              <circle cx="30" cy="30" r="6" fill="#000000" stroke="#FB923C" stroke-width="2.2" />
+            </svg>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Gera todos os 17 blocos do mapa vertical contínuo
+     */
+    function renderStationsMap() {
+      stationsList.innerHTML = '';
+
+      STATIONS.forEach((station, idx) => {
+        const isFirst = idx === 0;
+        const isLast = idx === STATIONS.length - 1;
+
+        const card = document.createElement('section');
+        card.id = `station-${station.code}`;
+        card.dataset.code = station.code;
+        card.className = `station-card flex items-stretch bg-[#09090B] border border-zinc-800 rounded-xl mb-2.5 overflow-hidden ${
+          station.code === activeCode ? 'active' : ''
+        }`;
+
+        // Monta as tags de rádio/alertas em amarelo (#FACC15)
+        const alertsHtml = station.alerts
+          .map(
+            (item) => `
+              <span class="inline-block bg-[#FACC15]/15 border border-[#FACC15]/60 text-[#FACC15] text-[11px] font-semibold px-2 py-0.5 rounded-md">
+                ${item}
+              </span>
+            `
+          )
+          .join('');
+
+        // Caixa azul de UR (#3B82F6)
+        const urHtml = station.ur
+          ? `
+            <div class="inline-flex items-center border-2 border-[#3B82F6] bg-[#3B82F6]/10 text-[#60A5FA] text-xs font-bold px-2.5 py-0.5 rounded-sm mt-1.5">
+              ${station.ur}
+            </div>
+          `
+          : '';
+
+        card.innerHTML = `
+          <!-- Coluna esquerda: Trilho vertical unifilar (SVG) -->
+          <div class="flex flex-col items-center justify-center bg-black/60 border-r border-zinc-800/80 px-1">
+            ${buildTrackSvg(station, isFirst, isLast)}
+          </div>
+
+          <!-- Coluna direita: Informações técnicas e upload de print -->
+          <div class="flex-1 p-3 sm:p-4 min-w-0">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <h2 class="text-[#FB923C] font-extrabold text-base sm:text-lg leading-tight tracking-wide">
+                ${station.name.toUpperCase()}
+              </h2>
+              <span
+                class="text-white text-[11px] font-bold px-2 py-0.5 rounded shrink-0"
+                style="background-color: ${station.barColor};"
+              >
+                ${station.code}
+              </span>
+            </div>
+
+            <div class="space-y-1 text-xs sm:text-sm text-zinc-200">
+              <p><span class="text-zinc-400 font-medium">Localização:</span> ${station.km}</p>
+              <p><span class="text-zinc-400 font-medium">Plataformas:</span> ${station.platforms}</p>
+              <p><span class="text-zinc-400 font-medium">Vias:</span> ${station.vias}</p>
+            </div>
+
+            ${urHtml}
+
+            <div class="flex flex-wrap gap-1.5 mt-2.5">
+              ${alertsHtml}
+            </div>
+
+            <!-- Área de imagem opcional (print da estação) -->
+            <div id="preview-wrap-${station.code}" class="${station.image ? '' : 'hidden'} mt-3 rounded-lg overflow-hidden border border-zinc-700 bg-black">
+              <img
+                id="preview-img-${station.code}"
+                src="${station.image || ''}"
+                alt="Mapa da estação ${station.name}"
+                data-code="${station.code}"
+                onerror="imgChain(this)"
+                class="w-full h-auto block object-contain max-h-[680px]"
+              />
+            </div>
+
+              <span class="text-[10px] text-zinc-500">#${idx + 1}/17</span>
+            </div>
+          </div>
+        `;
+
+        stationsList.appendChild(card);
+      });
+
+    }
+
+    /**
+     * Seleciona uma estação, centraliza o chip no cabeçalho e rola suavemente até ela
+     */
+    function selectStation(code, shouldScrollPage = true) {
+      const station = STATIONS.find((s) => s.code === code);
+      if (!station) return;
+
+      activeCode = code;
+
+      // Atualiza estado ativo nos chips do cabeçalho
+      document.querySelectorAll('.station-chip').forEach((chip) => {
+        const isCurrent = chip.dataset.code === code;
+        chip.classList.toggle('active', isCurrent);
+
+        if (isCurrent) {
+          // Centraliza o botão clicado no cabeçalho horizontal
+          const targetLeft =
+            chip.offsetLeft - headerScroll.clientWidth / 2 + chip.clientWidth / 2;
+          headerScroll.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
+      });
+
+      // Atualiza borda de destaque no card da estação
+      document.querySelectorAll('.station-card').forEach((card) => {
+        card.classList.toggle('active', card.dataset.code === code);
+      });
+
+      // Atualiza o rodapé
+      activeStationFooter.textContent = `${station.code} — ${station.name}`;
+
+      // Rola suavemente a página até exatamente o topo do bloco da estação
+      if (shouldScrollPage) {
+        const targetCard = document.getElementById(`station-${code}`);
+        if (targetCard) {
+          const headerHeight = fixedHeader.getBoundingClientRect().height;
+          const targetY =
+            targetCard.getBoundingClientRect().top + window.scrollY - headerHeight - 10;
+
+          window.scrollTo({
+            top: Math.max(0, targetY),
+            behavior: 'smooth',
+          });
+        }
+      }
+    }
+
+    /**
+     * Aplica o zoom no mapa unifilar
+     */
+    function applyZoom(newZoom) {
+      currentZoom = Math.min(1.6, Math.max(0.75, +newZoom.toFixed(2)));
+      mapZoomWrapper.style.transform = `scale(${currentZoom})`;
+      zoomResetBtn.textContent = `${Math.round(currentZoom * 100)}%`;
+    }
+
+    // Eventos dos botões de zoom
+    document.getElementById('zoomInBtn').addEventListener('click', () => {
+      applyZoom(currentZoom + 0.1);
+    });
+    document.getElementById('zoomOutBtn').addEventListener('click', () => {
+      applyZoom(currentZoom - 0.1);
+    });
+    zoomResetBtn.addEventListener('click', () => {
+      applyZoom(1);
+    });
+
+    // Botão Voltar ao Topo
+    document.getElementById('scrollTopBtn').addEventListener('click', () => {
+      selectStation('EST', true);
+    });
+
+    // Inicialização
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHeaderChips();
+      renderStationsMap();
+      syncHeaderSpacer();
+    });
+
+    window.addEventListener('resize', syncHeaderSpacer);
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(() => syncHeaderSpacer()); }
+  </script>
+</body>
+</html>
