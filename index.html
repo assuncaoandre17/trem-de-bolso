@@ -36,6 +36,11 @@ a.lcard:hover{transform:translateY(-2px);border-color:#3F3F46;box-shadow:0 12px 
 .train-scroll::-webkit-scrollbar{display:none} .train-scroll{scrollbar-width:none}
 :focus-visible{outline:2px solid #F97316;outline-offset:2px}
 </style>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trem de Bolso">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body class="text-white min-h-screen">
 <div class="max-w-2xl mx-auto px-4">
@@ -45,7 +50,7 @@ a.lcard:hover{transform:translateY(-2px);border-color:#3F3F46;box-shadow:0 12px 
       <img src="icon.svg" alt="" class="w-9 h-9 rounded-[10px]" />
       <div class="leading-tight"><p class="font-extrabold tracking-wide">Trem de Bolso</p><p class="text-[11px] text-zinc-400">São Paulo · Trem Metropolitano</p></div>
     </div>
-    <a href="https://github.com/alexjjassuncao/trem-de-bolso" class="btn btn-sm btn-outline border-zinc-700 text-zinc-200" style="text-decoration:none">GitHub ↗</a>
+    <a href="https://github.com/assuncaoandre17/trem-de-bolso" class="btn btn-sm btn-outline border-zinc-700 text-zinc-200" style="text-decoration:none">GitHub ↗</a>
   </header>
 
   <section class="pt-4 pb-2">
@@ -734,5 +739,6 @@ busca.addEventListener('input', () => {
 });
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script>
+<script src="install.js" defer></script>
 </body>
 </html>
